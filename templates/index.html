@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>지하철 지연시간 예측</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>지하철 지연시간 예측</h1>
+        <form method="POST">
+            <label>노선 선택:</label>
+            <select name="line">
+                {% for line in lines %}
+                <option value="{{ line }}">{{ line }}</option>
+                {% endfor %}
+            </select>
+            <br><br>
+            <label>방향 선택:</label>
+            <select name="direction">
+                {% for direction in directions %}
+                <option value="{{ direction }}">{{ direction }}</option>
+                {% endfor %}
+            </select>
+            <br><br>
+            <label>시간 입력 (0~23시):</label>
+            <input type="text" name="hour" placeholder="예: 10시">
+            <br><br>
+            <button type="submit">예측</button>
+        </form>
+        {% if result %}
+        <div class="result">
+            <h2>{{ result }}</h2>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
